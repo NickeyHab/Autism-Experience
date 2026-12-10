@@ -188,8 +188,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4520529573585686483}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.00000001062419, y: 0.9531733, z: -0.30242473, w: 0.00000003348501}
-  m_LocalPosition: {x: -0.98258936, y: 27.566658, z: -0.61089516}
+  m_LocalRotation: {x: -0.0000000142429135, y: 0.9531733, z: -0.3024247, w: -0.000000044890403}
+  m_LocalPosition: {x: 1.1299982, y: 26.411198, z: -43.411427}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -461,7 +461,7 @@ GameObject:
   - component: {fileID: 3597953388936691726}
   m_Layer: 0
   m_Name: Capsule
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -505,7 +505,7 @@ MeshRenderer:
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
-  m_StaticShadowCaster: 1
+  m_StaticShadowCaster: 0
   m_MotionVectors: 1
   m_LightProbeUsage: 1
   m_ReflectionProbeUsage: 1
@@ -590,7 +590,7 @@ Rigidbody:
   m_UseGravity: 1
   m_IsKinematic: 0
   m_Interpolate: 0
-  m_Constraints: 80
+  m_Constraints: 112
   m_CollisionDetection: 0
 --- !u!114 &7930294144400503571
 MonoBehaviour:
@@ -754,8 +754,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7467616065941134098}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.00000001062419, y: 0.9531733, z: -0.30242473, w: 0.00000003348501}
-  m_LocalPosition: {x: 0.00000047683716, y: 5.3580284, z: 7.5936356}
+  m_LocalRotation: {x: -0.000000013219404, y: 0.9531733, z: -0.30242467, w: -0.000000041664535}
+  m_LocalPosition: {x: 0.00000066385667, y: 5.3580275, z: 7.5936346}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

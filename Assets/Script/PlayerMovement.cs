@@ -5,20 +5,10 @@ using UnityEngine.InputSystem;
 [RequireComponent(typeof(Rigidbody))]
 public class PlayerMovement : MonoBehaviour
 {
-    [SerializeField] private int playerIndex;
-    private InputAction moveAction;
-    private InputAction jumpAction;
-    private Rigidbody _rigidbody;
-    private bool isGrounded;
-    public Transform groundCheck;
-    private float groundCheckRadius;
-    public LayerMask HexTileLayer;
-
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 5f;
     private PlayerInput playerInput;
     private Vector2 moveInput;
-    private Camera playerCamera;
 
     [Header("Jump")]
     [SerializeField] private float jumpHeight = 4f;
@@ -26,6 +16,21 @@ public class PlayerMovement : MonoBehaviour
     [SerializeField] private float jumpDistance = 5f;
     private bool isJumping = false;
     private Vector3 moveDirection;
+
+    [Header("Player related")]
+    [SerializeField] private int playerIndex;
+    private InputAction moveAction;
+    private InputAction jumpAction;
+    private Rigidbody _rigidbody;
+    private Camera playerCamera;
+
+    [Header("Ground check")]
+    public Transform groundCheck;
+    private bool isGrounded;
+    private float groundCheckRadius;
+
+    [Header("Misc")]
+    public LayerMask HexTileLayer;
 
     private void Awake()
     {

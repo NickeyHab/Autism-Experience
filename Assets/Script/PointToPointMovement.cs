@@ -3,9 +3,7 @@ using UnityEngine;
 
 public class PointToPointMovement : MonoBehaviour
 {
-    [SerializeField] private Transform point1;
-    [SerializeField] private Transform point2;
-    [SerializeField] private BoxCollider trigger;
+    [SerializeField] private GameObject[] pointLoc;
     [SerializeField] private int moveDuration = 1;
 
     private Vector3 point1Pos;
@@ -13,28 +11,28 @@ public class PointToPointMovement : MonoBehaviour
 
     private float elapsedTime;
 
-    void Start()
-    {
-        point1Pos = point1.position;
-        point2Pos = point2.position;
-    }
+    private bool isMoving = false;
 
-    private void OnTriggerEnter(Collider other)
+    private void Update()
     {
-        Debug.Log("Something entered: " + other.name);
-        if (other.CompareTag("Player"))
+        if (isMoving == true)
         {
             MoveToPoint();
-            Debug.Log("player triggered");
         }
     }
 
-    private void MoveToPoint()
+    public void MoveToPoint()
     {
+        isMoving = true;
         elapsedTime += Time.deltaTime;
 
         float t = elapsedTime / moveDuration;
 
         transform.position = Vector3.Lerp(point1Pos, point2Pos, t);
+        
+        if (Vector3.Distance(transform.position, point2Pos) < 0.01f)
+        {
+            isMoving = false;
+        }
     }
 }
