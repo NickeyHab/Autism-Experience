@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -30,7 +31,7 @@ public class PlayerMovement : MonoBehaviour
     private float groundCheckRadius;
 
     [Header("Misc")]
-    public LayerMask HexTileLayer;
+    public LayerMask floorLayerMask;
 
     private void Awake()
     {
@@ -45,6 +46,7 @@ public class PlayerMovement : MonoBehaviour
         
         playerCamera = Camera.main;
     }
+
     private void Start()
     {
         groundCheckRadius = groundCheck.localScale.y;
@@ -54,20 +56,22 @@ public class PlayerMovement : MonoBehaviour
     {
         moveAction.Enable();
         jumpAction.Enable();
-        jumpAction.performed += _ => Jump();
+        jumpAction.performed += HandleJumpAction;
     }
 
     private void OnDisable()
     {
         moveAction.Disable();
         jumpAction.Disable();
-        jumpAction.performed -= _ => Jump();
+        jumpAction.performed -= HandleJumpAction;
     }
+
     private void Update()
     {
         moveDirection = transform.forward; // forward direction of the player
-        isGrounded = Physics.CheckSphere(groundCheck.position, groundCheckRadius, HexTileLayer);
+        isGrounded = Physics.CheckSphere(groundCheck.position, groundCheckRadius, floorLayerMask);
     }
+
     private void FixedUpdate()
     {
         moveInput = moveAction.ReadValue<Vector2>(); // Get movement input from input system
@@ -96,22 +100,24 @@ public class PlayerMovement : MonoBehaviour
             transform.rotation = Quaternion.LookRotation(moveDirection); // Rotate player to face movement direction
         }
     }
-    private void Jump()
+
+    private void HandleJumpAction(InputAction.CallbackContext context)
     {
-        if (!isJumping)
+        if (!isJumping && isGrounded == true)
         {
             moveAction.Disable();
-            StartCoroutine(jumpSequence());
+            StartCoroutine(JumpSequence());
         }
     }
-    private IEnumerator jumpSequence()
+
+    private IEnumerator JumpSequence()
     {
         isJumping = true;
         Vector3 startPos = transform.position;
 
         // Jump consists out of 3 segments. Calculate the three key positions for the triangular jump
-        Vector3 peakStartPos = startPos + (moveDirection * jumpDistance / 3) + (Vector3.up * jumpHeight);
-        Vector3 peakEndPos = startPos + (moveDirection * jumpDistance * 2 / 3) + (Vector3.up * jumpHeight);
+        Vector3 peakStartPos = startPos + (moveDirection * jumpDistance / 3f) + (Vector3.up * jumpHeight);
+        Vector3 peakEndPos = startPos + (moveDirection * jumpDistance * 2f / 3f) + (Vector3.up * jumpHeight);
         Vector3 endPos = startPos + (moveDirection * jumpDistance);
 
         float elapsedTime = 0f;
