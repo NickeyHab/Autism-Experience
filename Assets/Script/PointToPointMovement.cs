@@ -1,54 +1,63 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
+[RequireComponent(typeof(Rigidbody))]
 public class PointToPointMovement : MonoBehaviour
 {
-    [SerializeField] private GameObject[] pointLocation;
-    [SerializeField] private int moveDuration = 1;
+    [SerializeField] private Transform[] pointLocations;
 
-    private Vector3 point1Pos;
-    private Vector3 point2Pos;
-    private int currentIndex;
+    [SerializeField] private float platformSpeed = 2f;
 
-    private float elapsedTime;
+    private Vector3[] pointPositions;
 
-    private bool isMoving = false;
+    private Rigidbody rb;
 
-    private void Start()
+    private int currentIndex = 0;
+
+    private bool isMoving;
+
+    private void Awake()
     {
-        currentIndex = currentIndex;
-    }
-    private void Update()
-    {
-        if (isMoving == true)
+        rb = GetComponent<Rigidbody>();
+
+        pointPositions = new Vector3[pointLocations.Length];
+
+        for (int i = 0; i < pointLocations.Length; i++)
         {
-            MoveToPoint();
+            pointPositions[i] = pointLocations[i].position;
         }
-    }
-    public void Test(int currentIndex)
-    {
-        this.currentIndex = currentIndex;
+        
+        rb.position = pointPositions[0];
     }
 
-    private void PointIndex()
+    private void FixedUpdate()
     {
-        
+        if (isMoving)
+        {
+            MovePlatform();
+        }
     }
 
     public void MoveToPoint()
     {
-        isMoving = true;
-        elapsedTime += Time.deltaTime;
-
-        float t = elapsedTime / moveDuration;
-
-        transform.position = Vector3.Lerp(point1Pos, point2Pos, t);
-        //rigidbody.moveposition
+        if (isMoving || currentIndex >= pointPositions.Length - 1)
+            return;
         
-        if (Vector3.Distance(transform.position, point2Pos) < 0.01f)
+        currentIndex++;
+        isMoving = true;
+    }
+
+    private void MovePlatform()
+    {
+        Vector3 targetPosition = pointPositions[currentIndex];
+
+        Vector3 newPosition = Vector3.MoveTowards(rb.position, targetPosition, platformSpeed * Time.fixedDeltaTime);
+
+        rb.MovePosition(newPosition);
+
+        if (Vector3.Distance(newPosition, targetPosition) < 0.01f)
         {
-            //use to update currentindex
             isMoving = false;
+            currentIndex++;
         }
     }
 }

@@ -604,15 +604,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cd6a212feca4895429a1ffe0bbf39972, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  playerIndex: 0
-  groundCheck: {fileID: 1347825801950179478}
-  HexTileLayer:
-    serializedVersion: 2
-    m_Bits: 64
   moveSpeed: 5
   jumpHeight: 2
   jumpDuration: 0.6
   jumpDistance: 4
+  playerIndex: 0
+  groundCheck: {fileID: 1347825801950179478}
+  floorLayerMask:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!114 &3417702381007859958
 MonoBehaviour:
   m_ObjectHideFlags: 0
